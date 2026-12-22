@@ -12,6 +12,14 @@ STT, LLM, or TTS. Speak, and hear the model respond directly.
 
 **Pipeline:** `OpenAIRealtime` MLLM via `.with_mllm()` (server_vad turn detection)
 
+The backend uses the V3 Platform API (`agora-agents==3.0.0b1`, `https://agents.api.agora.io`):
+a `realtime` pipeline with `mllm.vendor: openai`, a bring-your-own key
+(`credential.mode: byok`) and `turn_detection: {type: "server_vad"}`. The
+default model is `gpt-realtime`.
+
+> Looking for the V2 engine version? See the `v2` branch, or run
+> `agora init --engine-version 2` with the Agora CLI.
+
 ## Prerequisites
 
 - [Python 3.10+](https://www.python.org/)
@@ -36,7 +44,7 @@ agora project env write server/.env.local # writes App ID + Certificate
 
 # 3. Add your OpenAI Realtime API key to server/.env.local
 #    OPENAI_API_KEY=sk-...   (required — OpenAI Realtime access)
-#    OPENAI_MODEL=gpt-4o-realtime-preview  (optional, this is the default)
+#    OPENAI_MODEL=gpt-realtime  (optional, this is the default)
 
 # 4. Run backend + web
 bun run dev
@@ -77,7 +85,7 @@ Backend env file: [`server/.env.example`](server/.env.example).
 | `AGORA_APP_ID` | ✅ | — | Agora Console → Project → App ID |
 | `AGORA_APP_CERTIFICATE` | ✅ | — | Agora Console → Project → App Certificate |
 | `OPENAI_API_KEY` | ✅ | — | BYO OpenAI key with Realtime API access. Validated at agent start. |
-| `OPENAI_MODEL` | | `gpt-4o-realtime-preview` | OpenAI Realtime model name |
+| `OPENAI_MODEL` | | `gpt-realtime` | OpenAI Realtime model name |
 | `AGENT_GREETING` | | built-in | Optional opening line override |
 
 ## Commands

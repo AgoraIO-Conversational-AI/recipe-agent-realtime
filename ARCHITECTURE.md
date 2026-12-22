@@ -42,9 +42,12 @@ is **not zero-key**.
 `server/src/realtime_config.py` contains `build_realtime_mllm()`, which
 constructs an `OpenAIRealtime` vendor with:
 
-- `turn_detection={"mode": "server_vad"}` — vendor-side VAD; the top-level
-  cascading `turn_detection` on `AgoraAgent(...)` is not set.
-- `greeting_message` — optional opening utterance from the agent.
+- `turn_detection={"type": "server_vad"}` — vendor-side VAD, sent as the V3
+  realtime pipeline's `turn_detection`; no cascading turn detection is set.
+- `greeting` — optional opening utterance, set on `AgoraAgent(greeting=...)`
+  (V3 has no MLLM `greeting_message`).
+- The key is sent as a bring-your-own credential (`credential.mode: byok`) to
+  the V3 Platform API (`agora-agents==3.0.0b1`).
 - model and credentials.
 
 No tools — the realtime MLLM flow has no tool support in this recipe.

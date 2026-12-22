@@ -42,7 +42,7 @@ Optional:
 
 | Variable | Default | Notes |
 | --- | :---: | --- |
-| `OPENAI_MODEL` | `gpt-4o-realtime-preview` | OpenAI Realtime model name |
+| `OPENAI_MODEL` | `gpt-realtime` | OpenAI Realtime model name |
 | `AGENT_GREETING` | built-in | Optional opening line override |
 
 ## API
@@ -50,6 +50,11 @@ Optional:
 - `GET /get_config` — token + channel/UID config
 - `POST /startAgent` — start an agent session
 - `POST /stopAgent` — stop an agent session
+
+`/get_config` returns a one-hour RTC + RTM client token (it cannot call the
+Conversational AI REST API). Channel names are limited to 64 UTF-8 bytes and
+UIDs to 2147483647. `/startAgent` still accepts a legacy
+`parameters.output_audio_codec` and ignores it; V3 has no such setting.
 
 The repo-root `bun run verify:local:fastapi` exercises these routes through the
 Next proxy using a fake agent (`scripts/run_fake_server.py`), so no live Agora

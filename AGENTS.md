@@ -7,7 +7,7 @@ For coding agents working in `recipe-agent-realtime`. This repository is the
 
 - **`server/`** — Python FastAPI agent backend (:8000). Owns Agora token
   generation and agent session lifecycle. Uses `OpenAIRealtime` MLLM via
-  `.with_mllm()` — replaces the STT/LLM/TTS cascade. SDK: `agora-agents>=2.3.0`
+  `.with_mllm()` — replaces the STT/LLM/TTS cascade. SDK: `agora-agents==3.0.0b1`
   (`import agora_agent`).
 - **`web/`** — Next.js 16 / React 19 / TypeScript frontend (:3000).
 - Auth: Token007 from `AGORA_APP_ID` + `AGORA_APP_CERTIFICATE`.
@@ -41,7 +41,7 @@ Turn detection is MLLM-owned (`server_vad`). No tools (MLLM is tool-less).
 | `AGORA_APP_ID` | — | required |
 | `AGORA_APP_CERTIFICATE` | — | required |
 | `OPENAI_API_KEY` | — | **required** — validated at agent start (not server boot); needs OpenAI Realtime API access |
-| `OPENAI_MODEL` | `gpt-4o-realtime-preview` | OpenAI Realtime model name |
+| `OPENAI_MODEL` | `gpt-realtime` | OpenAI Realtime model name |
 | `AGENT_GREETING` | built-in | Optional opening line override |
 
 ## Patterns
@@ -50,8 +50,12 @@ Turn detection is MLLM-owned (`server_vad`). No tools (MLLM is tool-less).
 - Keep token generation and the App Certificate in `server/`.
 - `OPENAI_API_KEY` is validated in `agent.start()` — the server boots without it,
   but `/startAgent` returns 400 until the key is set.
-- `turn_detection` is MLLM-owned (`server_vad`); do not set a top-level
-  `turn_detection` on `AgoraAgent(...)` when using `.with_mllm()`.
+- `turn_detection` is MLLM-owned (`{"type": "server_vad"}` on `OpenAIRealtime`);
+  do not set a top-level `turn_detection` on `AgoraAgent(...)` when using
+  `.with_mllm()`.
+- The SDK calls the V3 Platform API (`https://agents.api.agora.io`). The greeting
+  goes on `AgoraAgent(greeting=...)`; V3 MLLMs have no `greeting_message` or
+  `failure_message`. The V2 version lives on the `v2` branch.
 
 ## Anti-patterns
 
